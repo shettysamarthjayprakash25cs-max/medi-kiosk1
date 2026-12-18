@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import logoEmblem from '../assets/images/logo_medikiosk_emblem_1796125139593.jpg';
 import {
   Building2,
   CheckCircle2,
@@ -124,7 +125,7 @@ export function AdminDashboard({
             className="flex items-center gap-2 text-blue-900 font-bold text-base sm:text-lg whitespace-nowrap"
           >
             <img
-              src="/src/assets/images/logo_medikiosk_emblem_1796125139593.jpg"
+              src={logoEmblem}
               alt="Medi-Kiosk"
               referrerPolicy="no-referrer"
               className="w-8 h-8 rounded-lg object-cover border border-slate-200"

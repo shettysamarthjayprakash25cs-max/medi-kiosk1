@@ -13,6 +13,10 @@ import {
   Stethoscope,
   UserRound,
 } from 'lucide-react';
+import logoEmblem from '../assets/images/logo_medikiosk_emblem_1796125139593.jpg';
+import heroClinicImg from '../assets/images/hero_medikiosk_clinic_1796125139664.jpg';
+import intakeTabletImg from '../assets/images/intake_kiosk_tablet_1796125139798.jpg';
+import doctorAvatarImg from '../assets/images/doctor_avatar_sample_1796125139664.jpg';
 
 interface HomePageProps {
   onSelectRole: (role: 'patient' | 'doctor' | 'admin') => void;
@@ -53,7 +57,7 @@ export function HomePage({
             className="text-lg font-bold tracking-tight text-blue-900 whitespace-nowrap shrink-0 flex items-center gap-2.5"
           >
             <img
-              src="/src/assets/images/logo_medikiosk_emblem_1796125139593.jpg"
+              src={logoEmblem}
               alt="Medi-Kiosk emblem"
               referrerPolicy="no-referrer"
               className="w-8 h-8 rounded-lg object-cover border border-slate-200"
@@ -173,7 +177,7 @@ export function HomePage({
               <div className="lg:col-span-6 flex">
                 <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[280px] lg:min-h-[440px]">
                   <img
-                    src="/src/assets/images/hero_medikiosk_clinic_1796125139664.jpg"
+                    src={heroClinicImg}
                     alt="Modern Medi-Kiosk digital hospital intake reception"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
@@ -264,7 +268,7 @@ export function HomePage({
               <div className="lg:col-span-5 flex flex-col justify-between bg-white border border-slate-200 rounded-2xl overflow-hidden">
                 <div className="aspect-4/3 bg-slate-100 overflow-hidden">
                   <img
-                    src="/src/assets/images/intake_kiosk_tablet_1796125139798.jpg"
+                    src={intakeTabletImg}
                     alt="Digital medical intake tablet on a clean clinical desk"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
@@ -311,7 +315,7 @@ export function HomePage({
 
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-5">
                   <img
-                    src="/src/assets/images/doctor_avatar_sample_1796125139664.jpg"
+                    src={doctorAvatarImg}
                     alt="Verified Medi-Kiosk physician"
                     referrerPolicy="no-referrer"
                     className="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0"

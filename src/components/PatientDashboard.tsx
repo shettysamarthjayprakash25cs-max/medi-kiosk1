@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
+import logoEmblem from '../assets/images/logo_medikiosk_emblem_1796125139593.jpg';
 import {
   doc,
   serverTimestamp,
@@ -387,7 +388,7 @@ export function PatientDashboard({
             className="flex items-center gap-2 font-bold text-blue-900 whitespace-nowrap shrink-0"
           >
             <img
-              src="/src/assets/images/logo_medikiosk_emblem_1796125139593.jpg"
+              src={logoEmblem}
               alt="Medi-Kiosk"
               referrerPolicy="no-referrer"
               className="w-7 h-7 rounded-lg object-cover border border-slate-200"
