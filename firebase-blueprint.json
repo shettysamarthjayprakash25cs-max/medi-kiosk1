@@ -1,0 +1,279 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized clinic administrator UID registry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user role routing record without sensitive clinical PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["patient", "doctor", "admin"] },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "DoctorPrivate": {
+      "title": "DoctorPrivate",
+      "description": "Doctor credentials, registration details, and verification status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "qualification": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "specialisation": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "licenseNumber": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "hospitalName": { "type": "string", "maxLength": 160 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "qualification",
+        "specialisation",
+        "licenseNumber",
+        "hospitalName",
+        "verificationStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DoctorPublic": {
+      "title": "DoctorPublic",
+      "description": "Public directory of clinic doctors for patient authorization and booking (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "qualification": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "specialisation": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "hospitalName": { "type": "string", "maxLength": 160 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "qualification",
+        "specialisation",
+        "hospitalName",
+        "verificationStatus",
+        "updatedAt"
+      ]
+    },
+    "PatientProfile": {
+      "title": "PatientProfile",
+      "description": "Patient demographic profile, consent record, and authorized doctor list.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobileNumber": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "dateOfBirth": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["Female", "Male", "Other", "Prefer not to say"] },
+        "bloodGroup": { "type": "string", "maxLength": 12 },
+        "emergencyContact": { "type": "string", "maxLength": 120 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "kn", "hi", "te"] },
+        "consentGiven": { "type": "boolean" },
+        "consentTimestamp": { "type": "string", "maxLength": 40 },
+        "authorizedDoctorIds": { "type": "array", "maxLength": 10 },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "mobileNumber",
+        "email",
+        "dateOfBirth",
+        "gender",
+        "bloodGroup",
+        "emergencyContact",
+        "preferredLanguage",
+        "consentGiven",
+        "consentTimestamp",
+        "authorizedDoctorIds",
+        "isDemo",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IntakeRecord": {
+      "title": "IntakeRecord",
+      "description": "Multilingual AI intake conversation, immutable original AI summary, and doctor edit audit history.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "language": { "type": "string", "enum": ["en", "kn", "hi", "te"] },
+        "authorizedDoctorIds": { "type": "array", "maxLength": 10 },
+        "originalTranscript": { "type": "array", "maxLength": 60 },
+        "aiSummary": { "type": "object" },
+        "doctorEditedSummary": { "type": "object" },
+        "editHistory": { "type": "array", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["pending_review", "reviewed"] },
+        "consultationStatus": { "type": "string", "enum": ["in_progress", "completed"] },
+        "reviewedByDoctorId": { "type": "string", "maxLength": 128 },
+        "reviewedByDoctorName": { "type": "string", "maxLength": 120 },
+        "doctorNotes": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "patientId",
+        "patientName",
+        "language",
+        "authorizedDoctorIds",
+        "originalTranscript",
+        "aiSummary",
+        "editHistory",
+        "status",
+        "reviewedByDoctorId",
+        "reviewedByDoctorName",
+        "doctorNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MedicalReport": {
+      "title": "MedicalReport",
+      "description": "Uploaded or camera-captured medical report with OCR-extracted structured data.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorizedDoctorIds": { "type": "array", "maxLength": 10 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "reportType": { "type": "string", "enum": ["lab_report", "prescription", "discharge_summary", "imaging", "other"] },
+        "reportDate": { "type": "string", "maxLength": 40 },
+        "facilityName": { "type": "string", "maxLength": 160 },
+        "sourceFileName": { "type": "string", "maxLength": 200 },
+        "sourceMimeType": { "type": "string", "maxLength": 80 },
+        "serverFileKey": { "type": "string", "maxLength": 200 },
+        "rawExtractedText": { "type": "string", "maxLength": 12000 },
+        "structuredFindings": { "type": "array", "maxLength": 30 },
+        "medicationsMentioned": { "type": "array", "maxLength": 30 },
+        "vitalsOrLabValues": { "type": "array", "maxLength": 40 },
+        "patientNotes": { "type": "string", "maxLength": 2000 },
+        "verifiedByPatient": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "patientId",
+        "authorizedDoctorIds",
+        "title",
+        "reportType",
+        "reportDate",
+        "facilityName",
+        "sourceFileName",
+        "sourceMimeType",
+        "serverFileKey",
+        "rawExtractedText",
+        "structuredFindings",
+        "medicationsMentioned",
+        "vitalsOrLabValues",
+        "patientNotes",
+        "verifiedByPatient",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient appointment and consultation record linked to an authorized doctor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "doctorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "doctorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "doctorSpecialisation": { "type": "string", "maxLength": 120 },
+        "authorizedDoctorIds": { "type": "array", "maxLength": 10 },
+        "scheduledDate": { "type": "string", "maxLength": 20 },
+        "scheduledTime": { "type": "string", "maxLength": 20 },
+        "visitType": { "type": "string", "enum": ["In-Person Kiosk", "Follow-up", "Teleconsultation"] },
+        "reason": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["scheduled", "completed", "cancelled"] },
+        "consultationNotes": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "patientId",
+        "patientName",
+        "doctorId",
+        "doctorName",
+        "doctorSpecialisation",
+        "authorizedDoctorIds",
+        "scheduledDate",
+        "scheduledTime",
+        "visitType",
+        "reason",
+        "status",
+        "consultationNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Clinic administrators authorized to verify doctor accounts."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Authenticated user role routing documents."
+    },
+    "/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/DoctorPrivate" },
+      "description": "Private doctor registration and verification status records."
+    },
+    "/doctors_public/{doctorId}": {
+      "schema": { "$ref": "#/entities/DoctorPublic" },
+      "description": "Public verified doctor directory without personal contact PII."
+    },
+    "/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/PatientProfile" },
+      "description": "Patient demographic profiles, consent, and doctor access authorizations."
+    },
+    "/intakes/{intakeId}": {
+      "schema": { "$ref": "#/entities/IntakeRecord" },
+      "description": "Multilingual patient intake transcripts, AI medical summaries, and doctor correction logs."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/MedicalReport" },
+      "description": "Uploaded medical reports, OCR structured extractions, and PDF metadata."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Patient appointments and doctor consultation history."
+    }
+  }
+}

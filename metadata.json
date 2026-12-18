@@ -1,0 +1,6 @@
+{
+  "name": "Medi-Kiosk",
+  "description": "AI-Powered Multilingual Patient Intake and History System supporting Kannada, English, Hindi, and Telugu.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
